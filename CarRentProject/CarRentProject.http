@@ -1,0 +1,75 @@
+@CarRentProject_HostAddress = http://localhost:5244
+
+GET {{CarRentProject_HostAddress}}/api/car
+Accept: application/json
+
+###
+
+GET {{CarRentProject_HostAddress}}/api/car/5
+Accept: application/json
+
+###
+
+GET {{CarRentProject_HostAddress}}/api/cartype
+Accept: application/json
+
+###
+
+GET {{CarRentProject_HostAddress}}/api/cartype/1
+Accept: application/json
+
+###
+
+POST {{CarRentProject_HostAddress}}/api/cartype
+Content-Type: application/json
+
+{
+  "name": "Convertible"
+}
+
+###
+
+PUT {{CarRentProject_HostAddress}}/api/cartype/7
+Content-Type: application/json
+
+{
+  "name": "Cabriolet"
+}
+
+###
+
+DELETE {{CarRentProject_HostAddress}}/api/cartype/7
+
+###
+
+# --- Auth ---
+# Register or log in, then paste the accessToken into @token below.
+# Admin-only requests (POST/PUT/DELETE on cars and car types) need a user with Role = 'Admin'.
+
+@token = paste-access-token-here
+
+POST {{CarRentProject_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "test.user@example.com",
+  "password": "ChangeMe123!"
+}
+
+###
+
+POST {{CarRentProject_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test.user@example.com",
+  "password": "ChangeMe123!"
+}
+
+###
+
+GET {{CarRentProject_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+
+###
